@@ -53,7 +53,7 @@ component RestaurantMenu {
             }
             text("SWEET FINISH")
             surface {
-                image("https://images.unsplash.com/photo-1551024506-0ッ?auto=format&fit=crop&w=1000&q=85", "Dessert served on a plate")
+                image("https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1000&q=85", "Dessert served on a plate")
                 text("Ask us about today's dessert")
                 text("Our dessert changes with the season and the chef's inspiration.")
             }
