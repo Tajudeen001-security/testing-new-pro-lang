@@ -35,7 +35,7 @@ component RestaurantReserve {
             }
             text("Preview requests:")
             text(requests)
-            text("This preview validates the form fields and demonstrates Qorvexa state. It does not submit or store a real booking.")
+            text("The Qorvexa source declares required, email and length rules. The current browser runtime does not yet enforce these rules; this button only updates local preview state and does not submit or store a booking.")
             text("For a confirmed reservation, please contact the restaurant directly.")
         }
     }
