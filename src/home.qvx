@@ -1,0 +1,31 @@
+component RestaurantHome {
+    state bag: integer = 0
+
+    surface {
+        column {
+            text("A LITTLE FIRE. A LOT OF FLAVOUR.")
+            text("Good food. Good company. No occasion needed.")
+            text("EMBER & OLIVE")
+            text("Modern Nigerian comfort food, wood-fired favourites and seasonal plates made for sharing.")
+            image("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=85", "Warm restaurant dining room with softly lit tables")
+            row {
+                button("Add chef's pick to bag") {
+                    on click {
+                        bag = bag + 1
+                    }
+                }
+                text("Your bag:")
+                text(bag)
+            }
+            text("THE HOUSE SPECIAL")
+            image("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=85", "Freshly prepared restaurant dish")
+            text("Smoky jollof, slow-roasted proteins, bright herbs and a little heat. Made fresh, served generously.")
+            text("FRESH FROM OUR KITCHEN")
+            row {
+                image("https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=85", "Colourful fresh salad bowl")
+                image("https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=85", "Grilled food served on a plate")
+            }
+            text("Find your next favourite on the menu. Open Menu from the navigation above.")
+        }
+    }
+}
