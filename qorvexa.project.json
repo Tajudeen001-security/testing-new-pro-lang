@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "name": "ember-and-olive",
+  "version": "0.1.0",
+  "appSource": "src/restaurant_app.qvx",
+  "handlersSource": "src/restaurant_handlers.qvx",
+  "runtimeDir": "runtime",
+  "targets": ["web"]
+}
