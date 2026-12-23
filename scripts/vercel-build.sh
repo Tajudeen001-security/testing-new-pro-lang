@@ -30,7 +30,7 @@ git -C "$QORVEXA_DIR" remote add origin "$QORVEXA_REPO"
 git -C "$QORVEXA_DIR" fetch --quiet --depth=1 origin "$QORVEXA_REF"
 git -C "$QORVEXA_DIR" checkout --quiet --detach FETCH_HEAD
 
-cargo build --release --locked --manifest-path "$QORVEXA_DIR/Cargo.toml"
+cargo build --release --manifest-path "$QORVEXA_DIR/Cargo.toml"
 QORVEXA_BIN="$QORVEXA_DIR/target/release/qorvexa"
 test -x "$QORVEXA_BIN"
 
