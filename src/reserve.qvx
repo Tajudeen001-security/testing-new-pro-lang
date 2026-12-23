@@ -1,0 +1,42 @@
+component RestaurantReserve {
+    state guest_name: string = ""
+    state guest_email: string = ""
+    state guests: integer = 2
+    state requests: integer = 0
+
+    surface {
+        column {
+            text("MAKE IT A TABLE")
+            text("Tell us a little about your visit.")
+            image("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=85", "Restaurant table ready for guests")
+            text_input("Your name", "Name for the reservation", guest_name) {
+                required
+                min_length(2)
+                max_length(80)
+            }
+            text_input("Email address", "you@example.com", guest_email) {
+                required
+                email
+                max_length(160)
+            }
+            text("Guests")
+            row {
+                button("Add one guest") {
+                    on click {
+                        guests = guests + 1
+                    }
+                }
+                text(guests)
+            }
+            button("Preview reservation request") {
+                on click {
+                    requests = requests + 1
+                }
+            }
+            text("Preview requests:")
+            text(requests)
+            text("This preview validates the form fields and demonstrates Qorvexa state. It does not submit or store a real booking.")
+            text("For a confirmed reservation, please contact the restaurant directly.")
+        }
+    }
+}
