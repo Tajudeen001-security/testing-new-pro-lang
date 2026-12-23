@@ -1,0 +1,36 @@
+// Qorvexa backend handlers for the restaurant demo.
+// Run with: qorvexa project-serve qorvexa.project.json 127.0.0.1:3000
+struct QxHeader { name: string, value: string }
+struct QxResponse { status: integer, body: string, headers: list<QxHeader> }
+
+fn home(request) {
+    return "Ember & Olive — home page route served by Qorvexa."
+}
+
+fn menu(request) {
+    return "Ember & Olive — menu page route served by Qorvexa."
+}
+
+fn story(request) {
+    return "Ember & Olive — story page route served by Qorvexa."
+}
+
+fn reserve(request) {
+    return "Ember & Olive — reservation preview route served by Qorvexa."
+}
+
+fn health(request) {
+    return QxResponse {
+        status: 200,
+        body: "{\"ok\":true,\"service\":\"ember-and-olive\",\"runtime\":\"qorvexa\"}",
+        headers: [QxHeader { name: "Content-Type", value: "application/json; charset=utf-8" }]
+    }
+}
+
+fn menu_data(request) {
+    return QxResponse {
+        status: 200,
+        body: "{\"currency\":\"NGN\",\"items\":[{\"name\":\"Pepper prawns\",\"price\":8500},{\"name\":\"Garden crunch\",\"price\":6000},{\"name\":\"Fire-grilled platter\",\"price\":18500},{\"name\":\"Market garden flatbread\",\"price\":11000}]}",
+        headers: [QxHeader { name: "Content-Type", value: "application/json; charset=utf-8" }]
+    }
+}
