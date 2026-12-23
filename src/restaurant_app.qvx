@@ -1,0 +1,15 @@
+// Ember & Olive — a restaurant website declared in Qorvexa.
+// Routes are compiled into page manifests by the Qorvexa web builder.
+application EmberAndOlive {
+    use qx.ui
+    use qx.navigation
+    use qx.server
+    use qx.api
+
+    route GET "/" => home
+    route GET "/menu" => menu
+    route GET "/story" => story
+    route GET "/reserve" => reserve
+    route GET "/api/health" => health
+    route GET "/api/menu" => menu_data
+}
