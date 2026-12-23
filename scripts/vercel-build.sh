@@ -22,9 +22,16 @@ if ! command -v git >/dev/null 2>&1; then
 fi
 
 rm -rf "$QORVEXA_DIR"
-git clone --quiet https://github.com/Tajudeen001-security/Qorvexa.git "$QORVEXA_DIR"
-git -C "$QORVEXA_DIR" checkout --quiet "$QORVEXA_REF"
+if [[ -n "${QORVEXA_GITHUB_TOKEN:-}" ]]; then
+  AUTH_HEADER="$(printf 'x-access-token:%s' "$QORVEXA_GITHUB_TOKEN" | base64 | tr -d '\n')"
+  git -c "http.extraheader=AUTHORIZATION: basic $AUTH_HEADER" clone --quiet "$QORVEXA_REPO" "$QORVEXA_DIR"
+  unset AUTH_HEADER
+else
+  echo "Missing QORVEXA_GITHUB_TOKEN: the Qorvexa compiler repository is private; add a read-only GitHub token to the Vercel project environment." >&2
+  exit 1
+fi
 
+git -C "$QORVEXA_DIR" checkout --quiet "$QORVEXA_REF"
 cargo build --release --locked --manifest-path "$QORVEXA_DIR/Cargo.toml"
 QORVEXA_BIN="$QORVEXA_DIR/target/release/qorvexa"
 test -x "$QORVEXA_BIN"
