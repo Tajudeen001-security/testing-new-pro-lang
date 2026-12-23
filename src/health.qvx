@@ -1,0 +1,8 @@
+component HealthPage {
+    surface {
+        column {
+            text("Service health endpoint")
+            text("This route is intended for API health checks.")
+        }
+    }
+}
