@@ -1,0 +1,5 @@
+component MenuDataPage {
+    surface {
+        text("Menu data endpoint")
+    }
+}
