@@ -1,0 +1,15 @@
+component RestaurantStory {
+    surface {
+        column {
+            text("OUR STORY")
+            text("A table for everyone.")
+            image("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1400&q=85", "Restaurant table set for a shared meal")
+            text("Ember & Olive is built around a simple idea: food should bring people together.")
+            text("We take inspiration from Nigerian kitchens, familiar market ingredients and the energy of Lagos. Then we bring a little fire, a little curiosity and a lot of care to every plate.")
+            text("LOCAL ROOTS. OPEN MINDS.")
+            text("Our menu follows the seasons, celebrates local flavour and leaves room for the unexpected. We keep things warm, generous and welcoming.")
+            image("https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=85", "Chef preparing a dish in a restaurant kitchen")
+            text("Come as you are. Bring your people. We'll take care of the table.")
+        }
+    }
+}
