@@ -1,0 +1,65 @@
+component RestaurantMenu {
+    state bag: integer = 0
+
+    surface {
+        column {
+            text("THE MENU")
+            text("Big flavour, thoughtful ingredients and plates worth slowing down for.")
+            text("SMALL PLATES")
+            surface {
+                image("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85", "Freshly plated small dish")
+                text("Pepper prawns")
+                text("Charred prawns, citrus butter, herbs and toasted sourdough.")
+                text("₦8,500")
+                button("Add pepper prawns") {
+                    on click {
+                        bag = bag + 1
+                    }
+                }
+            }
+            surface {
+                image("https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=85", "Fresh seasonal salad")
+                text("Garden crunch")
+                text("Seasonal greens, avocado, toasted seeds and house dressing.")
+                text("₦6,000")
+                button("Add garden crunch") {
+                    on click {
+                        bag = bag + 1
+                    }
+                }
+            }
+            text("FROM THE FIRE")
+            surface {
+                image("https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=85", "Grilled steak with vegetables")
+                text("The fire-grilled platter")
+                text("Smoky grilled cuts, roasted vegetables and our signature pepper glaze.")
+                text("₦18,500")
+                button("Add fire-grilled platter") {
+                    on click {
+                        bag = bag + 1
+                    }
+                }
+            }
+            surface {
+                image("https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1000&q=85", "Freshly baked pizza with toppings")
+                text("Market garden flatbread")
+                text("Crisp flatbread, garden vegetables, mozzarella and basil oil.")
+                text("₦11,000")
+                button("Add market flatbread") {
+                    on click {
+                        bag = bag + 1
+                    }
+                }
+            }
+            text("SWEET FINISH")
+            surface {
+                image("https://images.unsplash.com/photo-1551024506-0ッ?auto=format&fit=crop&w=1000&q=85", "Dessert served on a plate")
+                text("Ask us about today's dessert")
+                text("Our dessert changes with the season and the chef's inspiration.")
+            }
+            text("Items added in this menu preview:")
+            text(bag)
+            text("This is a front-end interaction preview. Online checkout and order submission are not connected yet.")
+        }
+    }
+}
