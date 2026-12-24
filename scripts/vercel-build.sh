@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 QORVEXA_DIR="${TMPDIR:-/tmp}/qorvexa-source"
 QORVEXA_REPO="https://github.com/Tajudeen001-security/Qorvexa.git"
 # Pin the compiler so every deployment uses a reproducible language version.
-QORVEXA_REF="ca372f3574d8cf8c8b50b9ba190df10230692add"
+QORVEXA_REF="087098a84660e14e35ccc3f213507ba651bf8f50"
 
 echo "[Qorvexa] Checking Rust toolchain"
 if ! command -v cargo >/dev/null 2>&1; then
@@ -62,10 +62,23 @@ run_qorvexa_test "lib" "links_package_functions_helpers_structures_and_root_call
 run_qorvexa_test "lib" "raster_renderer_draws_focused_text_cursor_and_selection"
 run_qorvexa_test "lib" "rich_"
 run_qorvexa_test "lib" "grid_layout_places_items_in_two_columns"
+run_qorvexa_test "lib" "rich_social_widgets_lower_to_accessible_semantic_render_primitives"
+run_qorvexa_test "lib" "request_policy_rejects_unapproved_models_tools_and_excessive_limits"
+run_qorvexa_test "lib" "provider_tool_calls_are_returned_but_never_executed_by_the_client"
+run_qorvexa_test "lib" "provider_cannot_return_an_unrequested_tool"
+run_qorvexa_test "lib" "topics_are_allowlisted_and_path_normalized"
+run_qorvexa_test "lib" "event_payloads_and_names_are_bounded"
 echo "[Qorvexa] Compiling Qorvexa compiler with Cargo"
 cargo build --release --manifest-path "$QORVEXA_DIR/Cargo.toml"
 echo "[Qorvexa] Compiler build completed"
 QORVEXA_BIN="$QORVEXA_DIR/target/release/qorvexa"
+echo "[Qorvexa] Checking advanced Qorvexa application examples"
+"$QORVEXA_BIN" ui-check "$QORVEXA_DIR/examples/social_feed.qvx"
+"$QORVEXA_BIN" ui-check "$QORVEXA_DIR/examples/ai_workspace.qvx"
+"$QORVEXA_BIN" ui-manifest "$QORVEXA_DIR/examples/social_feed.qvx" > "$QORVEXA_DIR/social-feed.manifest.json"
+"$QORVEXA_BIN" ui-manifest "$QORVEXA_DIR/examples/ai_workspace.qvx" > "$QORVEXA_DIR/ai-workspace.manifest.json"
+"$QORVEXA_BIN" ui-render-ppm "$QORVEXA_DIR/examples/social_feed.qvx" "$QORVEXA_DIR/social-feed.ppm" 390 844
+test -s "$QORVEXA_DIR/social-feed.ppm"
 test -x "$QORVEXA_BIN"
 
 cd "$ROOT"
