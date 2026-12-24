@@ -8,7 +8,7 @@ A premium restaurant website built with Qorvexa application, page and backend-ha
 - Qorvexa route declarations and page components in `src/*.qvx`.
 - Interactive menu bag counter and reservation form preview.
 - Qorvexa backend handlers for health and menu data, runnable locally.
-- A first-party browser runtime adapter under `runtime/`.
+- Compiler-bundled browser runtime; no hand-maintained JavaScript runtime is required in this application repository.
 - Vercel build configuration that installs/builds a pinned Qorvexa compiler and generates `dist/`.
 
 ## Build locally
@@ -34,10 +34,10 @@ qorvexa project-serve qorvexa.project.json 127.0.0.1:3000
 
 ## Vercel
 
-The repository includes `vercel.json` and `scripts/vercel-build.sh`. Vercel builds the Qorvexa compiler from a pinned source revision, validates this project, runs `project-build-web`, then publishes `dist/`. See [DEPLOYMENT.md](DEPLOYMENT.md).
+The repository includes `vercel.json` and `scripts/vercel-build.sh`. Vercel builds the Qorvexa compiler from a pinned source revision, validates this project, runs `project-build-web`, then publishes `dist/`. The compiler bundles the default browser adapter; application code remains in `.qvx` files. Browser output may contain generated JavaScript as a target artifact. See [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Honest implementation boundary
 
-This is an experimental Qorvexa web target demonstration, not a production restaurant ordering system. Vercel currently publishes the static Qorvexa-generated frontend. The Qorvexa backend handlers are source-validated and can be run locally with `qorvexa project-serve`, but they are not yet adapted to Vercel serverless functions. Reservation preview and bag count are client-side demonstrations; there is no order persistence, payment, real booking submission, authentication, delivery integration or database connection. Menu prices and content are sample data. Food photography uses Unsplash URLs and requires internet access.
+This is an experimental Qorvexa web target demonstration, not a production restaurant ordering system. The application's source of truth is Qorvexa (`src/*.qvx`), not JavaScript. Vercel currently publishes the static Qorvexa-generated frontend. The Qorvexa backend handlers are source-validated and can be run locally with `qorvexa project-serve`, but they are not yet adapted to Vercel serverless functions. Reservation preview and bag count are client-side demonstrations; there is no order persistence, payment, real booking submission, authentication, delivery integration or database connection. Menu prices and content are sample data. Food photography uses Unsplash URLs and requires internet access.
 
 Before production use, add a persistent order/reservation API, serverless adapter, database, admin menu management, payment integration, privacy policy and accessibility/browser testing.
