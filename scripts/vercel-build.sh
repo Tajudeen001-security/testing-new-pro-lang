@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 QORVEXA_DIR="${TMPDIR:-/tmp}/qorvexa-source"
 QORVEXA_REPO="https://github.com/Tajudeen001-security/Qorvexa.git"
 # Pin the compiler so every deployment uses a reproducible language version.
-QORVEXA_REF="0355b98ccc50baa93af853dd99160b4b440c2d9c"
+QORVEXA_REF="11c99de47a239c9cbdd391f272dbb257d080aed7"
 
 echo "[Qorvexa] Checking Rust toolchain"
 if ! command -v cargo >/dev/null 2>&1; then
@@ -84,6 +84,13 @@ echo "[Qorvexa] Checking advanced Qorvexa application examples"
 "$QORVEXA_BIN" ui-manifest "$QORVEXA_DIR/examples/ai_workspace.qvx" > "$QORVEXA_DIR/ai-workspace.manifest.json"
 "$QORVEXA_BIN" ui-render-ppm "$QORVEXA_DIR/examples/social_feed.qvx" "$QORVEXA_DIR/social-feed.ppm" 390 844
 test -s "$QORVEXA_DIR/social-feed.ppm"
+echo "[Qorvexa] Validating the multi-route social application project"
+"$QORVEXA_BIN" project-check "$QORVEXA_DIR/examples/social-platform/qorvexa.project.json"
+"$QORVEXA_BIN" project-build-web "$QORVEXA_DIR/examples/social-platform/qorvexa.project.json" "$QORVEXA_DIR/social-platform-dist"
+test -s "$QORVEXA_DIR/social-platform-dist/index.html"
+test -s "$QORVEXA_DIR/social-platform-dist/routes.json"
+test -s "$QORVEXA_DIR/social-platform-dist/pages/feed.manifest.json"
+test -s "$QORVEXA_DIR/social-platform-dist/pages/messages.manifest.json"
 test -x "$QORVEXA_BIN"
 
 cd "$ROOT"
