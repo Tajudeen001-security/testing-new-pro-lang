@@ -35,13 +35,23 @@ git -C "$QORVEXA_DIR" remote add origin "$QORVEXA_REPO"
 git -C "$QORVEXA_DIR" fetch --quiet --depth=1 origin "$QORVEXA_REF"
 git -C "$QORVEXA_DIR" checkout --quiet --detach FETCH_HEAD
 
-echo "[Qorvexa] Unit tests are available in the compiler repository; running the production release build"
-echo "[Qorvexa] Running Qorvexa compiler library tests"
-if ! CARGO_TERM_COLOR=never cargo test --lib --manifest-path "$QORVEXA_DIR/Cargo.toml" 'web_build_|web_project_uses_compiler_bundled_runtime_when_runtime_dir_is_omitted|links_package_functions_helpers_structures_and_root_calls_for_vm|raster_renderer_draws_focused_text_cursor_and_selection' > "$QORVEXA_DIR/cargo-test.log" 2>&1; then
-  cat "$QORVEXA_DIR/cargo-test.log" >&2
-  exit 1
-fi
-tail -n 25 "$QORVEXA_DIR/cargo-test.log"
+echo "[Qorvexa] Running focused compiler integration tests"
+run_qorvexa_test() {
+  local filter="$1"
+  local safe_name
+  safe_name="$(printf '%s' "$filter" | tr -c '[:alnum:]_-' '-')"
+  local log_file="$QORVEXA_DIR/cargo-test-$safe_name.log"
+  echo "[Qorvexa] Test filter: $filter"
+  if ! CARGO_TERM_COLOR=never cargo test --lib --manifest-path "$QORVEXA_DIR/Cargo.toml" "$filter" > "$log_file" 2>&1; then
+    cat "$log_file" >&2
+    return 1
+  fi
+  tail -n 8 "$log_file"
+}
+run_qorvexa_test "web_build_"
+run_qorvexa_test "web_project_uses_compiler_bundled_runtime_when_runtime_dir_is_omitted"
+run_qorvexa_test "links_package_functions_helpers_structures_and_root_calls_for_vm"
+run_qorvexa_test "raster_renderer_draws_focused_text_cursor_and_selection"
 echo "[Qorvexa] Compiling Qorvexa compiler with Cargo"
 cargo build --release --manifest-path "$QORVEXA_DIR/Cargo.toml"
 echo "[Qorvexa] Compiler build completed"
