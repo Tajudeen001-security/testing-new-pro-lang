@@ -4,8 +4,8 @@ This repository builds its web output with the public Qorvexa compiler. No GitHu
 
 - Vercel build command: `bash scripts/vercel-build.sh`
 - Compiler source: `https://github.com/Tajudeen001-security/Qorvexa`
-- Compiler revision: `fa07098252bcce6919c692e8095c6eac43904e31` (pinned for reproducible builds)
-- Build steps: fetch the pinned compiler source, compile the Qorvexa CLI with Cargo, run `qorvexa project-check qorvexa.project.json`, then run `qorvexa project-build-web qorvexa.project.json dist`
+- Compiler revision: `8192f99dbaba80f35010a98c403589820b5a6f22` (pinned for reproducible builds)
+- Build steps: fetch the pinned compiler source, run the compiler library tests, compile the Qorvexa CLI with Cargo, run `qorvexa project-check qorvexa.project.json`, then run `qorvexa project-build-web qorvexa.project.json dist`
 - Browser runtime: bundled inside the compiler; this application repository does not contain hand-maintained JavaScript runtime files
 - Vercel output directory: `dist/`
 
@@ -20,3 +20,15 @@ Copy `scripts/vercel-build.sh` and `vercel.json` into another Qorvexa web projec
 ## Current deployment boundary
 
 This Vercel target publishes the Qorvexa-generated website. Its source pages, application routes and backend handlers are authored as `.qvx` Qorvexa files. The compiler includes browser adapter assets in `dist/` during the web build; any JavaScript in that generated output is a browser target artifact, not application source. It does not run Qorvexa backend handler source as Vercel serverless functions. The backend handlers remain available for local execution through `qorvexa project-serve`. Online reservations, orders, checkout, persistent bag state, and menu administration are not connected yet.
+
+
+## Cloudflare Pages production deployment
+
+The separate Cloudflare Pages project `ember-and-olive-qorvexa` is connected to this public GitHub repository's `main` branch. It uses the same build command and publishes `dist/`.
+
+- Build command: `bash scripts/vercel-build.sh`
+- Output directory: `dist`
+- Project domain: [ember-and-olive-qorvexa.pages.dev](https://ember-and-olive-qorvexa.pages.dev)
+- Successful deployment from the current pinned compiler: [deployment 1eaf3d53](https://1eaf3d53.ember-and-olive-qorvexa.pages.dev)
+
+The deployment is a static website. The Qorvexa backend handler source is validated and can be run locally with `qorvexa project-serve`; Cloudflare Pages is not currently configured with a serverless adapter, database or reservation API.
