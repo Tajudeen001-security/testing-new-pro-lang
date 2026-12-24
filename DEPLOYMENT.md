@@ -4,8 +4,8 @@ This repository builds its web output with the public Qorvexa compiler. No GitHu
 
 - Vercel build command: `bash scripts/vercel-build.sh`
 - Compiler source: `https://github.com/Tajudeen001-security/Qorvexa`
-- Compiler revision: `5af2ed507361e9dc1a79861bb0ee695e50f39e1a` (pinned for reproducible builds)
-- Build steps: fetch the pinned compiler source, run the compiler library tests, compile the Qorvexa CLI with Cargo, run `qorvexa project-check qorvexa.project.json`, then run `qorvexa project-build-web qorvexa.project.json dist`
+- Compiler revision: `c30ddf5f4a8b2aa8e627e64cc9f80e5c392c342c` (pinned for reproducible builds)
+- Build steps: fetch the pinned compiler source, run the compiler's focused web, project-manifest, VM-linker and raster integration tests, compile the Qorvexa CLI with Cargo, run `qorvexa project-check qorvexa.project.json`, then run `qorvexa project-build-web qorvexa.project.json dist`
 - Browser runtime: bundled inside the compiler; this application repository does not contain hand-maintained JavaScript runtime files
 - Vercel output directory: `dist/`
 
