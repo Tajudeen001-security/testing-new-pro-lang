@@ -41,3 +41,8 @@ The repository includes `vercel.json` and `scripts/vercel-build.sh`. Vercel buil
 This is an experimental Qorvexa web target demonstration, not a production restaurant ordering system. The application's source of truth is Qorvexa (`src/*.qvx`), not JavaScript. Vercel currently publishes the static Qorvexa-generated frontend. The Qorvexa backend handlers are source-validated and can be run locally with `qorvexa project-serve`, but they are not yet adapted to Vercel serverless functions. Reservation preview and bag count are client-side demonstrations; there is no order persistence, payment, real booking submission, authentication, delivery integration or database connection. Menu prices and content are sample data. Food photography uses Unsplash URLs and requires internet access.
 
 Before production use, add a persistent order/reservation API, serverless adapter, database, admin menu management, payment integration, privacy policy and accessibility/browser testing.
+
+
+## Production preview
+
+This Qorvexa demo is deployed through Cloudflare Pages at [ember-and-olive-qorvexa.pages.dev](https://ember-and-olive-qorvexa.pages.dev). Build details and the current deployment are recorded in [DEPLOYMENT.md](DEPLOYMENT.md).
