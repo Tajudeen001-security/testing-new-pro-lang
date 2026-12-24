@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
+set -x
 
+echo "[Qorvexa] Starting compiler-backed web build"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 QORVEXA_DIR="${TMPDIR:-/tmp}/qorvexa-source"
 QORVEXA_REPO="https://github.com/Tajudeen001-security/Qorvexa.git"
 # Pin the compiler so every deployment uses a reproducible language version.
 QORVEXA_REF="ec5c75023cd9f97251395e6efeafc450bf778e69"
 
+echo "[Qorvexa] Checking Rust toolchain"
 if ! command -v cargo >/dev/null 2>&1; then
   if ! command -v curl >/dev/null 2>&1; then
     echo "Build requires curl to install the Rust toolchain." >&2
@@ -17,11 +20,13 @@ if ! command -v cargo >/dev/null 2>&1; then
   source "$HOME/.cargo/env"
 fi
 
+echo "[Qorvexa] Checking Git"
 if ! command -v git >/dev/null 2>&1; then
   echo "Build requires git to fetch the public Qorvexa compiler." >&2
   exit 1
 fi
 
+echo "[Qorvexa] Fetching public compiler at $QORVEXA_REF"
 rm -rf "$QORVEXA_DIR"
 mkdir -p "$QORVEXA_DIR"
 git -C "$QORVEXA_DIR" init --quiet
@@ -30,16 +35,20 @@ git -C "$QORVEXA_DIR" remote add origin "$QORVEXA_REPO"
 git -C "$QORVEXA_DIR" fetch --quiet --depth=1 origin "$QORVEXA_REF"
 git -C "$QORVEXA_DIR" checkout --quiet --detach FETCH_HEAD
 
+echo "[Qorvexa] Compiling Qorvexa compiler with Cargo"
 cargo build --release --manifest-path "$QORVEXA_DIR/Cargo.toml"
+echo "[Qorvexa] Compiler build completed"
 QORVEXA_BIN="$QORVEXA_DIR/target/release/qorvexa"
 test -x "$QORVEXA_BIN"
 
 cd "$ROOT"
+echo "[Qorvexa] Validating project manifest and Qorvexa source"
 "$QORVEXA_BIN" project-check qorvexa.project.json
 rm -rf dist
+echo "[Qorvexa] Compiling Qorvexa web target"
 "$QORVEXA_BIN" project-build-web qorvexa.project.json dist
 test -s dist/index.html
 test -s dist/routes.json
 test -s dist/build.json
 
-echo "Qorvexa web build completed. Vercel will publish dist/."
+echo "[Qorvexa] Web build completed. Publish dist/."
