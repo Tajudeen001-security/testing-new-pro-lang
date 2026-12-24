@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 QORVEXA_DIR="${TMPDIR:-/tmp}/qorvexa-source"
 QORVEXA_REPO="https://github.com/Tajudeen001-security/Qorvexa.git"
 # Pin the compiler so every deployment uses a reproducible language version.
-QORVEXA_REF="ec5c75023cd9f97251395e6efeafc450bf778e69"
+QORVEXA_REF="af8fb882b6ecfed886353416b9729a9a3467c35d"
 
 echo "[Qorvexa] Checking Rust toolchain"
 if ! command -v cargo >/dev/null 2>&1; then
