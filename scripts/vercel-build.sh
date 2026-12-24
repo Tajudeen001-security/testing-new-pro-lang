@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 QORVEXA_DIR="${TMPDIR:-/tmp}/qorvexa-source"
 QORVEXA_REPO="https://github.com/Tajudeen001-security/Qorvexa.git"
 # Pin the compiler so every deployment uses a reproducible language version.
-QORVEXA_REF="fa07098252bcce6919c692e8095c6eac43904e31"
+QORVEXA_REF="8192f99dbaba80f35010a98c403589820b5a6f22"
 
 echo "[Qorvexa] Checking Rust toolchain"
 if ! command -v cargo >/dev/null 2>&1; then
@@ -36,6 +36,12 @@ git -C "$QORVEXA_DIR" fetch --quiet --depth=1 origin "$QORVEXA_REF"
 git -C "$QORVEXA_DIR" checkout --quiet --detach FETCH_HEAD
 
 echo "[Qorvexa] Unit tests are available in the compiler repository; running the production release build"
+echo "[Qorvexa] Running Qorvexa compiler library tests"
+if ! CARGO_TERM_COLOR=never cargo test --lib --manifest-path "$QORVEXA_DIR/Cargo.toml" > "$QORVEXA_DIR/cargo-test.log" 2>&1; then
+  cat "$QORVEXA_DIR/cargo-test.log" >&2
+  exit 1
+fi
+tail -n 25 "$QORVEXA_DIR/cargo-test.log"
 echo "[Qorvexa] Compiling Qorvexa compiler with Cargo"
 cargo build --release --manifest-path "$QORVEXA_DIR/Cargo.toml"
 echo "[Qorvexa] Compiler build completed"
