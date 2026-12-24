@@ -34,7 +34,7 @@ qorvexa project-serve qorvexa.project.json 127.0.0.1:3000
 
 ## Vercel
 
-The repository includes `vercel.json` and `scripts/vercel-build.sh`. Vercel builds the Qorvexa compiler from a pinned source revision, validates this project, runs `project-build-web`, then publishes `dist/`. The compiler bundles the default browser adapter; application code remains in `.qvx` files. Browser output may contain generated JavaScript as a target artifact. See [DEPLOYMENT.md](DEPLOYMENT.md).
+The repository includes `vercel.json` and `scripts/vercel-build.sh`. The deployment script builds a pinned Qorvexa compiler, runs focused compiler tests, validates this project, runs `project-build-web`, then publishes `dist/`. The compiler bundles the default browser adapter; application code remains in `.qvx` files. Browser output may contain generated JavaScript as a target artifact. See [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Honest implementation boundary
 
