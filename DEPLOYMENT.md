@@ -4,8 +4,9 @@ This repository builds its web output with the public Qorvexa compiler. No GitHu
 
 - Vercel build command: `bash scripts/vercel-build.sh`
 - Compiler source: `https://github.com/Tajudeen001-security/Qorvexa`
-- Compiler revision: `aaa95e07b37b2bcea75fdc12f601198c473278ec` (pinned for reproducible builds)
+- Compiler revision: `0887da433a47e3bf4791f6cc7110ccf7fb4d8e89` (pinned for reproducible builds)
 - Build steps: fetch the pinned compiler source, compile the Qorvexa CLI with Cargo, run `qorvexa project-check qorvexa.project.json`, then run `qorvexa project-build-web qorvexa.project.json dist`
+- Browser runtime: bundled inside the compiler; this application repository does not contain hand-maintained JavaScript runtime files
 - Vercel output directory: `dist/`
 
 ## Deploy
@@ -14,8 +15,8 @@ The Vercel project should be connected to this repository's `main` branch. Use t
 
 ## Reusing this setup in other Qorvexa projects
 
-Copy `scripts/vercel-build.sh` and `vercel.json` into another Qorvexa web project, then update the project manifest and pinned compiler revision when intentionally upgrading Qorvexa. The compiler repository must remain publicly readable for anonymous build environments.
+Copy `scripts/vercel-build.sh` and `vercel.json` into another Qorvexa web project, then update the project manifest and pinned compiler revision when intentionally upgrading Qorvexa. The compiler repository must remain publicly readable for anonymous build environments. Do not add a project `runtimeDir` unless deliberately overriding the compiler's bundled runtime.
 
 ## Current deployment boundary
 
-This Vercel target publishes the static Qorvexa-generated website. It does not run Qorvexa backend handler source as Vercel serverless functions. The backend handlers remain available for local execution through `qorvexa project-serve`. Online reservations, orders, checkout, persistent bag state, and menu administration are not connected yet.
+This Vercel target publishes the Qorvexa-generated website. Its source pages, application routes and backend handlers are authored as `.qvx` Qorvexa files. The compiler includes browser adapter assets in `dist/` during the web build; any JavaScript in that generated output is a browser target artifact, not application source. It does not run Qorvexa backend handler source as Vercel serverless functions. The backend handlers remain available for local execution through `qorvexa project-serve`. Online reservations, orders, checkout, persistent bag state, and menu administration are not connected yet.
