@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 QORVEXA_DIR="${TMPDIR:-/tmp}/qorvexa-source"
 QORVEXA_REPO="https://github.com/Tajudeen001-security/Qorvexa.git"
 # Pin the compiler so every deployment uses a reproducible language version.
-QORVEXA_REF="087098a84660e14e35ccc3f213507ba651bf8f50"
+QORVEXA_REF="3d855b2324a298daaededb6f4bbb4b6ef99925eb"
 
 echo "[Qorvexa] Checking Rust toolchain"
 if ! command -v cargo >/dev/null 2>&1; then
@@ -66,6 +66,7 @@ run_qorvexa_test "lib" "rich_social_widgets_lower_to_accessible_semantic_render_
 run_qorvexa_test "lib" "request_policy_rejects_unapproved_models_tools_and_excessive_limits"
 run_qorvexa_test "lib" "provider_tool_calls_are_returned_but_never_executed_by_the_client"
 run_qorvexa_test "lib" "provider_cannot_return_an_unrequested_tool"
+run_qorvexa_test "lib" "provider_output_must_respect_requested_model_and_token_limit"
 run_qorvexa_test "lib" "topics_are_allowlisted_and_path_normalized"
 run_qorvexa_test "lib" "event_payloads_and_names_are_bounded"
 echo "[Qorvexa] Compiling Qorvexa compiler with Cargo"
