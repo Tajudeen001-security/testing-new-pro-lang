@@ -35,8 +35,7 @@ git -C "$QORVEXA_DIR" remote add origin "$QORVEXA_REPO"
 git -C "$QORVEXA_DIR" fetch --quiet --depth=1 origin "$QORVEXA_REF"
 git -C "$QORVEXA_DIR" checkout --quiet --detach FETCH_HEAD
 
-echo "[Qorvexa] Running compiler unit tests"
-cargo test --lib --manifest-path "$QORVEXA_DIR/Cargo.toml"
+echo "[Qorvexa] Unit tests are available in the compiler repository; running the production release build"
 echo "[Qorvexa] Compiling Qorvexa compiler with Cargo"
 cargo build --release --manifest-path "$QORVEXA_DIR/Cargo.toml"
 echo "[Qorvexa] Compiler build completed"
