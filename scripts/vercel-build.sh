@@ -74,7 +74,12 @@ run_qorvexa_test "lib" "ai_workspace_components_expose_approval_and_prompt_slots
 run_qorvexa_test "lib" "topics_are_allowlisted_and_path_normalized"
 run_qorvexa_test "lib" "event_payloads_and_names_are_bounded"
 echo "[Qorvexa] Compiling Qorvexa compiler with Cargo"
-cargo build --release --manifest-path "$QORVEXA_DIR/Cargo.toml"
+if ! CARGO_TERM_COLOR=never cargo build --release --manifest-path "$QORVEXA_DIR/Cargo.toml" > "$QORVEXA_DIR/cargo-release.log" 2>&1; then
+  echo "[Qorvexa] Release compiler build failed; final diagnostics follow" >&2
+  tail -n 140 "$QORVEXA_DIR/cargo-release.log" >&2
+  exit 1
+fi
+tail -n 12 "$QORVEXA_DIR/cargo-release.log"
 echo "[Qorvexa] Compiler build completed"
 QORVEXA_BIN="$QORVEXA_DIR/target/release/qorvexa"
 echo "[Qorvexa] Checking advanced Qorvexa application examples"
