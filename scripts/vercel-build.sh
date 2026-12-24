@@ -5,7 +5,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 QORVEXA_DIR="${TMPDIR:-/tmp}/qorvexa-source"
 QORVEXA_REPO="https://github.com/Tajudeen001-security/Qorvexa.git"
 # Pin the compiler so every deployment uses a reproducible language version.
-QORVEXA_REF="0887da433a47e3bf4791f6cc7110ccf7fb4d8e89"
+QORVEXA_REF="d80355b94bd85be1db6ebc9e1e9213f87ad669e3"
 
 if ! command -v cargo >/dev/null 2>&1; then
   if ! command -v curl >/dev/null 2>&1; then
