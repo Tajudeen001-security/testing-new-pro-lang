@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 QORVEXA_DIR="${TMPDIR:-/tmp}/qorvexa-source"
 QORVEXA_REPO="https://github.com/Tajudeen001-security/Qorvexa.git"
 # Pin the compiler so every deployment uses a reproducible language version.
-QORVEXA_REF="07db4b79670b6c6693bbf51324302a3e4d4d4098"
+QORVEXA_REF="8e59dc0c0cead24b7e313e974dd947d49df49fc5"
 
 echo "[Qorvexa] Checking Rust toolchain"
 if ! command -v cargo >/dev/null 2>&1; then
@@ -59,6 +59,10 @@ run_qorvexa_test() {
 run_qorvexa_test "bin" "web_build_"
 run_qorvexa_test "bin" "web_project_uses_compiler_bundled_runtime_when_runtime_dir_is_omitted"
 run_qorvexa_test "lib" "social_platform_routes_execute_and_return_valid_json"
+run_qorvexa_test "lib" "named_path_parameters_are_captured_and_static_routes_win"
+run_qorvexa_test "lib" "path_parameters_are_available_to_qorvexa_handlers"
+run_qorvexa_test "lib" "parameterized_routes_validate_names_and_reject_ambiguous_patterns"
+run_qorvexa_test "lib" "parameterized_path_with_wrong_method_returns_method_not_allowed"
 run_qorvexa_test "lib" "links_package_functions_helpers_structures_and_root_calls_for_vm"
 run_qorvexa_test "lib" "raster_renderer_draws_focused_text_cursor_and_selection"
 run_qorvexa_test "lib" "rich_"
