@@ -76,6 +76,8 @@ run_qorvexa_test "lib" "named_path_parameters_are_captured_and_static_routes_win
 run_qorvexa_test "lib" "path_parameters_are_available_to_qorvexa_handlers"
 run_qorvexa_test "lib" "parameterized_routes_validate_names_and_reject_ambiguous_patterns"
 run_qorvexa_test "lib" "parameterized_path_with_wrong_method_returns_method_not_allowed"
+run_qorvexa_test "lib" "repeat_expands_bounded_string_collections_into_renderable_children"
+run_qorvexa_test "lib" "repeat_rejects_non_string_and_excessive_collections"
 run_qorvexa_test "lib" "links_package_functions_helpers_structures_and_root_calls_for_vm"
 run_qorvexa_test "lib" "raster_renderer_draws_focused_text_cursor_and_selection"
 run_qorvexa_test "lib" "rich_"
