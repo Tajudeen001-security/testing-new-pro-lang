@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 QORVEXA_DIR="${TMPDIR:-/tmp}/qorvexa-source"
 QORVEXA_REPO="https://github.com/Tajudeen001-security/Qorvexa.git"
 # Pin the compiler so every deployment uses a reproducible language version.
-QORVEXA_REF="af3b7b4dc9b070170f0fe8a393859bc782f54347"
+QORVEXA_REF="1a0d62e87f09aeeab1276ca155487b3449aaa099"
 
 echo "[Qorvexa] Checking build command timeouts"
 if ! command -v timeout >/dev/null 2>&1; then
@@ -42,6 +42,14 @@ git -C "$QORVEXA_DIR" remote add origin "$QORVEXA_REPO"
 # Qorvexa is public: no personal access token or private credential is needed.
 git -C "$QORVEXA_DIR" fetch --quiet --depth=1 origin "$QORVEXA_REF"
 git -C "$QORVEXA_DIR" checkout --quiet --detach FETCH_HEAD
+
+echo "[Qorvexa] Running browser virtual-list runtime tests"
+if ! command -v node >/dev/null 2>&1; then
+  echo "Build requires Node.js to test the first-party browser runtime." >&2
+  exit 1
+fi
+node "$QORVEXA_DIR/website/runtime/qorvexa-web.test.cjs"
+
 
 echo "[Qorvexa] Running focused compiler integration tests"
 run_qorvexa_test() {
