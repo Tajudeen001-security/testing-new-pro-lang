@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 QORVEXA_DIR="${TMPDIR:-/tmp}/qorvexa-source"
 QORVEXA_REPO="https://github.com/Tajudeen001-security/Qorvexa.git"
 # Pin the compiler so every deployment uses a reproducible language version.
-QORVEXA_REF="ef71f8f23ec69e7e9ef3990283263d88188b498e"
+QORVEXA_REF="1d7db43c9577df04630450c65e16640ffcc97368"
 
 echo "[Qorvexa] Checking build command timeouts"
 if ! command -v timeout >/dev/null 2>&1; then
@@ -78,6 +78,9 @@ run_qorvexa_test "lib" "parameterized_routes_validate_names_and_reject_ambiguous
 run_qorvexa_test "lib" "parameterized_path_with_wrong_method_returns_method_not_allowed"
 run_qorvexa_test "lib" "repeat_expands_bounded_string_collections_into_renderable_children"
 run_qorvexa_test "lib" "repeat_rejects_non_string_and_excessive_collections"
+run_qorvexa_test "lib" "virtual_list_only_exposes_visible_rows_and_overscan"
+run_qorvexa_test "lib" "virtual_list_clamps_scroll_when_collection_or_viewport_changes"
+run_qorvexa_test "lib" "virtual_list_rejects_non_finite_geometry_and_unbounded_counts"
 run_qorvexa_test "lib" "links_package_functions_helpers_structures_and_root_calls_for_vm"
 run_qorvexa_test "lib" "raster_renderer_draws_focused_text_cursor_and_selection"
 run_qorvexa_test "lib" "rich_"
