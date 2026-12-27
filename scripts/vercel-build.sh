@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 QORVEXA_DIR="${TMPDIR:-/tmp}/qorvexa-source"
 QORVEXA_REPO="https://github.com/Tajudeen001-security/Qorvexa.git"
 # Pin the compiler so every deployment uses a reproducible language version.
-QORVEXA_REF="a7762dbc514917ad625736479ca17cc59bb24e1d"
+QORVEXA_REF="ef71f8f23ec69e7e9ef3990283263d88188b498e"
 
 echo "[Qorvexa] Checking build command timeouts"
 if ! command -v timeout >/dev/null 2>&1; then
