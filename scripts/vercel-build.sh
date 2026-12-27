@@ -9,6 +9,14 @@ QORVEXA_REPO="https://github.com/Tajudeen001-security/Qorvexa.git"
 # Pin the compiler so every deployment uses a reproducible language version.
 QORVEXA_REF="8e59dc0c0cead24b7e313e974dd947d49df49fc5"
 
+echo "[Qorvexa] Checking build command timeouts"
+if ! command -v timeout >/dev/null 2>&1; then
+  echo "Build requires the standard timeout utility to bound compiler commands." >&2
+  exit 1
+fi
+QORVEXA_TEST_TIMEOUT="${QORVEXA_TEST_TIMEOUT:-120s}"
+QORVEXA_BUILD_TIMEOUT="${QORVEXA_BUILD_TIMEOUT:-300s}"
+
 echo "[Qorvexa] Checking Rust toolchain"
 if ! command -v cargo >/dev/null 2>&1; then
   if ! command -v curl >/dev/null 2>&1; then
@@ -44,12 +52,12 @@ run_qorvexa_test() {
   local log_file="$QORVEXA_DIR/cargo-test-$safe_name.log"
   echo "[Qorvexa] Test target=$target filter=$filter"
   if [[ "$target" == "bin" ]]; then
-    if ! CARGO_TERM_COLOR=never cargo test --bin qorvexa --manifest-path "$QORVEXA_DIR/Cargo.toml" "$filter" > "$log_file" 2>&1; then
+    if ! timeout "$QORVEXA_TEST_TIMEOUT" env CARGO_TERM_COLOR=never cargo test --bin qorvexa --manifest-path "$QORVEXA_DIR/Cargo.toml" "$filter" > "$log_file" 2>&1; then
       cat "$log_file" >&2
       return 1
     fi
   else
-    if ! CARGO_TERM_COLOR=never cargo test --lib --manifest-path "$QORVEXA_DIR/Cargo.toml" "$filter" > "$log_file" 2>&1; then
+    if ! timeout "$QORVEXA_TEST_TIMEOUT" env CARGO_TERM_COLOR=never cargo test --lib --manifest-path "$QORVEXA_DIR/Cargo.toml" "$filter" > "$log_file" 2>&1; then
       cat "$log_file" >&2
       return 1
     fi
@@ -79,7 +87,7 @@ run_qorvexa_test "lib" "ai_workspace_components_expose_approval_and_prompt_slots
 run_qorvexa_test "lib" "topics_are_allowlisted_and_path_normalized"
 run_qorvexa_test "lib" "event_payloads_and_names_are_bounded"
 echo "[Qorvexa] Compiling Qorvexa compiler with Cargo"
-if ! CARGO_TERM_COLOR=never cargo build --release --manifest-path "$QORVEXA_DIR/Cargo.toml" > "$QORVEXA_DIR/cargo-release.log" 2>&1; then
+if ! timeout "$QORVEXA_BUILD_TIMEOUT" env CARGO_TERM_COLOR=never cargo build --release --manifest-path "$QORVEXA_DIR/Cargo.toml" > "$QORVEXA_DIR/cargo-release.log" 2>&1; then
   echo "[Qorvexa] Release compiler build failed; final diagnostics follow" >&2
   tail -n 140 "$QORVEXA_DIR/cargo-release.log" >&2
   exit 1
