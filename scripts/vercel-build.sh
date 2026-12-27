@@ -62,11 +62,16 @@ run_qorvexa_test() {
       return 1
     fi
   fi
+  if ! grep -Eq '^test result: ok\\. [1-9][0-9]* passed' "$log_file"; then
+    echo "[Qorvexa] Test filter '$filter' completed without executing a matching test." >&2
+    cat "$log_file" >&2
+    return 1
+  fi
   tail -n 8 "$log_file"
 }
 run_qorvexa_test "bin" "web_build_"
 run_qorvexa_test "bin" "web_project_uses_compiler_bundled_runtime_when_runtime_dir_is_omitted"
-run_qorvexa_test "lib" "social_platform_routes_execute_and_return_valid_json"
+run_qorvexa_test "bin" "social_platform_routes_execute_and_return_valid_json"
 run_qorvexa_test "lib" "named_path_parameters_are_captured_and_static_routes_win"
 run_qorvexa_test "lib" "path_parameters_are_available_to_qorvexa_handlers"
 run_qorvexa_test "lib" "parameterized_routes_validate_names_and_reject_ambiguous_patterns"
