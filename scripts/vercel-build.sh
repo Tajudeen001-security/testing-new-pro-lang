@@ -62,7 +62,7 @@ run_qorvexa_test() {
       return 1
     fi
   fi
-  if ! grep -Eq '^test result: ok\\. [1-9][0-9]* passed' "$log_file"; then
+  if ! grep -Eq '^test result: ok[.] [1-9][0-9]* passed' "$log_file"; then
     echo "[Qorvexa] Test filter '$filter' completed without executing a matching test." >&2
     cat "$log_file" >&2
     return 1
