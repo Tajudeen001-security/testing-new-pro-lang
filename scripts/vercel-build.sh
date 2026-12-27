@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 QORVEXA_DIR="${TMPDIR:-/tmp}/qorvexa-source"
 QORVEXA_REPO="https://github.com/Tajudeen001-security/Qorvexa.git"
 # Pin the compiler so every deployment uses a reproducible language version.
-QORVEXA_REF="1d7db43c9577df04630450c65e16640ffcc97368"
+QORVEXA_REF="7839c55648cd0ced6b5e40624537c8e95d204938"
 
 echo "[Qorvexa] Checking build command timeouts"
 if ! command -v timeout >/dev/null 2>&1; then
@@ -81,6 +81,7 @@ run_qorvexa_test "lib" "repeat_rejects_non_string_and_excessive_collections"
 run_qorvexa_test "lib" "virtual_list_only_exposes_visible_rows_and_overscan"
 run_qorvexa_test "lib" "virtual_list_clamps_scroll_when_collection_or_viewport_changes"
 run_qorvexa_test "lib" "virtual_list_rejects_non_finite_geometry_and_unbounded_counts"
+run_qorvexa_test "lib" "virtual_list_component_exposes_typed_windowing_contract"
 run_qorvexa_test "lib" "links_package_functions_helpers_structures_and_root_calls_for_vm"
 run_qorvexa_test "lib" "raster_renderer_draws_focused_text_cursor_and_selection"
 run_qorvexa_test "lib" "rich_"
