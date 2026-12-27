@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 QORVEXA_DIR="${TMPDIR:-/tmp}/qorvexa-source"
 QORVEXA_REPO="https://github.com/Tajudeen001-security/Qorvexa.git"
 # Pin the compiler so every deployment uses a reproducible language version.
-QORVEXA_REF="145ff91e0e6685f44333aa8efa9e60caff04b0e7"
+QORVEXA_REF="07db4b79670b6c6693bbf51324302a3e4d4d4098"
 
 echo "[Qorvexa] Checking Rust toolchain"
 if ! command -v cargo >/dev/null 2>&1; then
@@ -58,6 +58,7 @@ run_qorvexa_test() {
 }
 run_qorvexa_test "bin" "web_build_"
 run_qorvexa_test "bin" "web_project_uses_compiler_bundled_runtime_when_runtime_dir_is_omitted"
+run_qorvexa_test "lib" "social_platform_routes_execute_and_return_valid_json"
 run_qorvexa_test "lib" "links_package_functions_helpers_structures_and_root_calls_for_vm"
 run_qorvexa_test "lib" "raster_renderer_draws_focused_text_cursor_and_selection"
 run_qorvexa_test "lib" "rich_"
