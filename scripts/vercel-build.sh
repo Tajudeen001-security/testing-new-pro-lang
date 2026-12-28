@@ -151,5 +151,7 @@ echo "[Qorvexa] Compiling Qorvexa web target"
 test -s dist/index.html
 test -s dist/routes.json
 test -s dist/build.json
+grep -q '"sourceLanguage": "Qorvexa"' dist/build.json
+grep -q '"sourceExtension": ".qvx"' dist/build.json
 
 echo "[Qorvexa] Web build completed. Publish dist/."
