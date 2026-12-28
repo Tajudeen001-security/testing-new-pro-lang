@@ -1,0 +1,7 @@
+# Qorvexa application source. GitHub Linguist must add Qorvexa to its
+# upstream language catalog before it can include this extension in language stats.
+*.qvx linguist-language=Qorvexa linguist-detectable
+
+# This is deployment automation, not the application's source language.
+# Keep the helper shell script out of the repository's language breakdown.
+scripts/*.sh -linguist-detectable
