@@ -55,3 +55,7 @@ Before production use, add a persistent order/reservation API, serverless adapte
 ## Production preview
 
 This Qorvexa demo is deployed through Cloudflare Pages at [ember-and-olive-qorvexa.pages.dev](https://ember-and-olive-qorvexa.pages.dev). Build details and the current deployment are recorded in [DEPLOYMENT.md](DEPLOYMENT.md).
+
+## Repository language indicator
+
+The application itself is authored in Qorvexa (.qvx files). GitHub currently labels this repository Shell because its language detector does not yet include Qorvexa in its built-in language catalog; the recognized source it can see is the deployment helper at scripts/vercel-build.sh. That shell script only installs the compiler, runs tests and publishes the build. It is not the application's programming language. The repository's .gitattributes file excludes that helper from the language breakdown and records the intended Qorvexa mapping; GitHub will display Qorvexa in its language statistics only after Linguist officially adds the language and extension.
